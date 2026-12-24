@@ -15,5 +15,5 @@ First release.
 - Text-to-Speech: `GnaniTTSClient` (REST), `GnaniTTSStreamClient` (server-sent events) and
   `GnaniTTSRealtimeClient` (WebSocket, one connection reused between requests), with
   `timbre-v2.5` and `timbre-v3.0`, and voice cloning.
-- LLM: `GnaniLLMClient` in `@gnani.ai/sdk/llm`, built on the `openai` package.
+- LLM: `GnaniLLMClient` in `@gnani.ai/models-sdk/llm`, built on the `openai` package.
 - ES module and CommonJS builds, with TypeScript types.
