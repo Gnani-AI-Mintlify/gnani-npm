@@ -1,5 +1,5 @@
 {
-  "name": "gnani-vachana",
+  "name": "@gnaniai/sdk",
   "version": "0.1.0",
   "description": "Official Node.js SDK for Gnani's Speech-to-Text, Text-to-Speech and LLM APIs",
   "keywords": [

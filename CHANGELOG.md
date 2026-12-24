@@ -4,7 +4,7 @@ All notable changes to this package are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-24
 
 First release.
 
@@ -15,5 +15,5 @@ First release.
 - Text-to-Speech: `GnaniTTSClient` (REST), `GnaniTTSStreamClient` (server-sent events) and
   `GnaniTTSRealtimeClient` (WebSocket, one connection reused between requests), with
   `timbre-v2.5` and `timbre-v3.0`, and voice cloning.
-- LLM: `GnaniLLMClient` in `gnani-vachana/llm`, built on the `openai` package.
+- LLM: `GnaniLLMClient` in `@gnaniai/sdk/llm`, built on the `openai` package.
 - ES module and CommonJS builds, with TypeScript types.

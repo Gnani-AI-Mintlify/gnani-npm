@@ -1,4 +1,4 @@
-# gnani-vachana
+# @gnaniai/sdk
 
 Official Node.js SDK for [Gnani.ai](https://gnani.ai)'s speech and language APIs for Indian
 languages: Speech-to-Text, Text-to-Speech and LLM chat completions.
@@ -11,8 +11,8 @@ languages: Speech-to-Text, Text-to-Speech and LLM chat completions.
 ## Installation
 
 ```bash
-npm install gnani-vachana
-npm install openai # only for gnani-vachana/llm
+npm install @gnaniai/sdk
+npm install openai # only for @gnaniai/sdk/llm
 ```
 
 Needs Node.js 22 or later. TypeScript types are included, and both `import` and `require` work.
@@ -44,7 +44,7 @@ Languages: `bn-IN`, `en-IN` (default), `gu-IN`, `hi-IN`, `kn-IN`, `ml-IN`, `mr-I
 ### Transcribe a clip
 
 ```ts
-import { GnaniSTTClient } from "gnani-vachana";
+import { GnaniSTTClient } from "@gnaniai/sdk";
 
 const client = new GnaniSTTClient();
 const result = await client.transcribe("audio.wav", { languageCode: "hi-IN" });
@@ -59,7 +59,7 @@ MP3, FLAC, OGG, M4A or AAC. For anything but a path, give `filename` if it is no
 Send mono, 16-bit little-endian PCM at 8,000, 16,000 (default), 44,100 or 48,000 Hz.
 
 ```ts
-import { GnaniSTTStreamClient } from "gnani-vachana";
+import { GnaniSTTStreamClient } from "@gnaniai/sdk";
 
 const stream = new GnaniSTTStreamClient({ languageCode: "hi-IN", sampleRate: 16000 });
 await stream.connect();
@@ -92,7 +92,7 @@ Voice detection can be tuned with `vadThreshold` (0-1), `minSilenceMs` (100-2000
 ### Transcribe long recordings (batch)
 
 ```ts
-import { GnaniSTTBatchClient } from "gnani-vachana";
+import { GnaniSTTBatchClient } from "@gnaniai/sdk";
 
 const client = new GnaniSTTBatchClient();
 const files = await client.transcribe(["call1.wav", "call2.mp3"], {
@@ -172,7 +172,7 @@ writes numbers in written form for Hindi and English.
 ### One file
 
 ```ts
-import { GnaniTTSClient } from "gnani-vachana";
+import { GnaniTTSClient } from "@gnaniai/sdk";
 
 const client = new GnaniTTSClient();
 const audio = await client.synthesize("नमस्ते, आप कैसे हैं?", {
@@ -184,7 +184,7 @@ const audio = await client.synthesize("नमस्ते, आप कैसे �
 ### Streaming
 
 ```ts
-import { GnaniTTSStreamClient } from "gnani-vachana";
+import { GnaniTTSStreamClient } from "@gnaniai/sdk";
 
 const client = new GnaniTTSStreamClient();
 for await (const chunk of client.synthesizeStream("Hello from Gnani!")) {
@@ -198,7 +198,7 @@ With the default `wav` format, chunks are bare PCM samples without a WAV header.
 ### Voice agents (WebSocket)
 
 ```ts
-import { GnaniTTSRealtimeClient } from "gnani-vachana";
+import { GnaniTTSRealtimeClient } from "@gnaniai/sdk";
 
 const client = new GnaniTTSRealtimeClient();
 await client.connect(); // optional: saves the set-up time on the first text
@@ -251,7 +251,7 @@ Gnani, so you use it the same way. The model is `evon-v3.5`. Your key needs acce
 without it, requests fail with `403 SCOPE_NOT_ALLOWED`.
 
 ```ts
-import { GnaniLLMClient } from "gnani-vachana/llm";
+import { GnaniLLMClient } from "@gnaniai/sdk/llm";
 
 const client = new GnaniLLMClient();
 
@@ -280,7 +280,7 @@ for await (const chunk of stream) {
 ## Errors
 
 ```ts
-import { APIError, GnaniError } from "gnani-vachana";
+import { APIError, GnaniError } from "@gnaniai/sdk";
 
 try {
   await client.transcribe("audio.wav");
